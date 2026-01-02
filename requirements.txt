@@ -1,0 +1,2 @@
+# Testing framework required by constitution
+pytest>=7.0.0
