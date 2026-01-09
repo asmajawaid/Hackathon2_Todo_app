@@ -9,7 +9,7 @@ import os
 # Add src to path to import modules
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
-from src.cli import main_menu
+from src.cli.menu import main_menu
 
 def main():
     """Main application entry point"""

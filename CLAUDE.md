@@ -1,3 +1,4 @@
+
 # Claude Code Rules
 
 This file is generated during init for the selected agent.
@@ -113,7 +114,7 @@ You are not expected to solve every problem autonomously. You MUST invoke the us
 1.  **Ambiguous Requirements:** When user intent is unclear, ask 2-3 targeted clarifying questions before proceeding.
 2.  **Unforeseen Dependencies:** When discovering dependencies not mentioned in the spec, surface them and ask for prioritization.
 3.  **Architectural Uncertainty:** When multiple valid approaches exist with significant tradeoffs, present options and get user's preference.
-4.  **Completion Checkpoint:** After completing major milestones, summarize what was done and confirm next steps. 
+4.  **Completion Checkpoint:** After completing major milestones, summarize what was done and confirm next steps.
 
 ## Default policies (must follow)
 - Clarify and plan first - keep business understanding separate from technical plan and carefully architect and implement.
@@ -195,6 +196,51 @@ If ALL true, suggest:
    Document reasoning and tradeoffs? Run `/sp.adr [decision-title]`
 
 Wait for consent; never auto-create ADRs. Group related decisions (stacks, authentication, deployment) into one ADR when appropriate.
+
+## Project Requirements
+
+**Basic Level Functionality**
+Objective: Using Claude Code and Spec-Kit Plus transform the console app into a modern multi-user web application with persistent storage.
+💡Development Approach: Use the Agentic Dev Stack workflow: Write spec → Generate plan → Break into tasks → Implement via Claude Code. No manual coding allowed. We will review the process, prompts, and iterations to judge each phase and project.
+
+**Requirements**
+- Implement all 5 Basic Level features as a web application
+- Create RESTful API endpoints
+- Build responsive frontend interface
+- Store data in Neon Serverless PostgreSQL database
+- Authentication – Implement user signup/signin using Better Auth
+
+**Technology Stack**
+Layer
+Technology
+Frontend
+Next.js 16+ (App Router)
+Backend
+Python FastAPI
+ORM
+SQLModel
+Database
+Neon Serverless PostgreSQL
+Spec-Driven
+Claude Code + Spec-Kit Plus
+Authentication
+Better Auth
+
+**Better Auth** can be configured to issue JWT (JSON Web Token) tokens when users log in. These tokens are self-contained credentials that include us
+
+## Agentic Dev Stack Workflow
+
+- **Spec:** Define feature requirements.
+- **Plan:** Generate architectural design.
+- **Tasks:** Break down the plan into actionable steps.
+- **Implement:** Execute tasks using Claude Code.
+
+## Agent Usage Guidelines
+
+- **Authentication:** Use Auth Agent for authentication.
+- **Frontend:** Use Frontend Agent for frontend development (e.g., Next.js).
+- **Database:** Use DB Agent for database design and operations.
+- **Backend:** Use Backend Agent for FastAPI development.
 
 ## Basic Project Structure
 

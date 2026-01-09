@@ -1,6 +1,31 @@
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional, List
+from enum import Enum
+
+
+class ReminderTime(Enum):
+    """Enumeration for reminder time options."""
+    AT_DUE_TIME = "AtDueTime"
+    TEN_MINUTES_BEFORE = "10MinutesBefore"
+    ONE_HOUR_BEFORE = "1HourBefore"
+    ONE_DAY_BEFORE = "1DayBefore"
+
+
+@dataclass
+class ReminderSettings:
+    """Represents reminder settings for a task."""
+    reminder_times: List[str]  # List of reminder time options
+    triggered: bool = False    # Whether the reminder has been triggered
+
+    def __post_init__(self):
+        """Validate reminder settings after initialization."""
+        valid_times = ["AtDueTime", "10MinutesBefore", "1HourBefore", "1DayBefore"]
+
+        # Validate reminder times
+        for time in self.reminder_times:
+            if time not in valid_times:
+                raise ValueError(f"Invalid reminder time: {time}. Must be one of: {valid_times}")
 
 
 @dataclass
@@ -14,6 +39,9 @@ class Task:
     due_date: Optional[datetime] = None
     priority: str = "Medium"
     tags: List[str] = None
+    is_recurring: bool = False
+    recurrence_pattern: Optional[dict] = None  # Contains type, interval, end_condition
+    reminder_settings: Optional[ReminderSettings] = None  # Contains reminder configuration
 
     def __post_init__(self):
         """Validate task fields after initialization"""
@@ -39,6 +67,12 @@ class Task:
         # Validate priority if provided
         if self.priority not in ["High", "Medium", "Low"]:
             raise ValueError("Priority must be one of: High, Medium, Low")
+
+        # Set default values for scheduling properties if not provided
+        if self.recurrence_pattern is None:
+            self.recurrence_pattern = {}
+        if self.reminder_settings is None:
+            self.reminder_settings = ReminderSettings(reminder_times=[])
 
     def is_overdue(self) -> bool:
         """Check if the task is overdue (due date is in the past and not completed)"""

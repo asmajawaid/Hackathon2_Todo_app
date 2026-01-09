@@ -115,7 +115,7 @@ def main_menu():
         if choice == '1':
             # Add Task
             title, description, due_date, priority, tags = get_task_input()
-            success, message, task = add_task(title, description, due_date, priority, tags, task_list)
+            success, message, task = add_task(title, description, task_list, due_date=due_date, priority=priority, tags=tags)
             print(message)
 
         elif choice == '2':
@@ -328,7 +328,7 @@ def main_menu():
             elif tags_input == '':  # If user pressed Enter, keep current value
                 new_tags = task.tags
 
-            success, message, updated_task = update_task(task_id, new_title, new_description, new_due_date, new_priority, new_tags, task_list)
+            success, message, updated_task = update_task(task_id, new_title, new_description, task_list, due_date=new_due_date, priority=new_priority, tags=new_tags)
             print(message)
 
         elif choice == '7':
