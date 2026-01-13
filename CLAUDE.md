@@ -245,6 +245,11 @@ Better Auth
 ## Basic Project Structure
 
 - `.specify/memory/constitution.md` — Project principles
+- `phase_1/` — Phase I Console Application
+  - `main.py` — Application entry point
+  - `src/` — Source code (models, services, cli)
+  - `tests/` — Test files
+  - `requirements.txt` — Python dependencies
 - `specs/<feature>/spec.md` — Feature requirements
 - `specs/<feature>/plan.md` — Architecture decisions
 - `specs/<feature>/tasks.md` — Testable tasks with cases
@@ -256,8 +261,11 @@ Better Auth
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
 
 ## Active Technologies
-- Python 3.12+ (as required by constitution) + Standard library only (except pytest for testing as per constitution) (001-todo-console-app)
-- In-memory list storage (as per constitution minimal viable implementation) (001-todo-console-app)
+- Python 3.12+ (as required by constitution) + Standard library only (except pytest for testing as per constitution) (001-todo-console-app in phase_1/)
+- In-memory list storage (as per constitution minimal viable implementation) (001-todo-console-app in phase_1/)
+- Python 3.12+ (as required by constitution) + FastAPI, SQLModel, python-jose, Neon PostgreSQL driver (003-todo-backend-jwt-updated)
+- Neon Serverless PostgreSQL database with SQLModel ORM (003-todo-backend-jwt-updated)
 
 ## Recent Changes
 - 001-todo-console-app: Added Python 3.12+ (as required by constitution) + Standard library only (except pytest for testing as per constitution)
+- 003-todo-backend-jwt-updated: Added Phase II backend implementation with FastAPI, SQLModel, JWT authentication, and Neon PostgreSQL integration

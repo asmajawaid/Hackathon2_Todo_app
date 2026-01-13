@@ -1,0 +1,108 @@
+# Feature Specification: Todo Backend API
+
+**Feature Branch**: `001-todo-backend-api`
+**Created**: 2026-01-12
+**Status**: Draft
+**Input**: User description: "Phase II – Todo Full-Stack Backend Specification - Build a secure, scalable backend that supports Basic Level Todo features for authenticated users using FastAPI, SQLModel, Neon PostgreSQL, and JWT authentication."
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Create New Task (Priority: P1)
+
+As an authenticated user, I want to create new tasks so that I can track my personal to-do items.
+
+**Why this priority**: This is the foundational functionality that enables all other task management features. Without the ability to create tasks, the entire system has no value.
+
+**Independent Test**: Can be fully tested by sending a POST request to the API with task details and verifying the task is stored and retrievable.
+
+**Acceptance Scenarios**:
+
+1. **Given** I am an authenticated user, **When** I submit a task with a title, **Then** the task is created with a unique ID and returned to me
+2. **Given** I am an authenticated user, **When** I submit a task with invalid data, **Then** I receive an appropriate error message
+
+---
+
+### User Story 2 - View My Tasks (Priority: P1)
+
+As an authenticated user, I want to view all my tasks so that I can see what I need to do.
+
+**Why this priority**: This is the core viewing functionality that users need to access their data. Essential for the basic utility of the todo application.
+
+**Independent Test**: Can be fully tested by creating tasks and then retrieving them via GET request to see all tasks for the authenticated user.
+
+**Acceptance Scenarios**:
+
+1. **Given** I am an authenticated user with existing tasks, **When** I request my task list, **Then** I see only my tasks and not others' tasks
+2. **Given** I am an authenticated user with no tasks, **When** I request my task list, **Then** I receive an empty list
+
+---
+
+### User Story 3 - Update Task Status (Priority: P2)
+
+As an authenticated user, I want to update my tasks (mark as complete/incomplete, edit details) so that I can keep my todo list current.
+
+**Why this priority**: Allows users to interact with their existing tasks, making the system dynamic and useful for ongoing task management.
+
+**Independent Test**: Can be fully tested by modifying existing tasks and verifying the changes persist correctly.
+
+**Acceptance Scenarios**:
+
+1. **Given** I am an authenticated user with a task, **When** I mark it as complete, **Then** the task status is updated in the system
+2. **Given** I am an authenticated user with a task, **When** I update its title or description, **Then** the task details are updated in the system
+
+---
+
+### User Story 4 - Delete Task (Priority: P3)
+
+As an authenticated user, I want to delete tasks I no longer need so that I can keep my todo list clean.
+
+**Why this priority**: Allows users to remove completed or irrelevant tasks, maintaining a clean and organized task list.
+
+**Independent Test**: Can be fully tested by deleting a task and verifying it no longer appears in the user's task list.
+
+**Acceptance Scenarios**:
+
+1. **Given** I am an authenticated user with a task, **When** I delete it, **Then** the task is removed from my task list
+
+---
+
+### Edge Cases
+
+- What happens when a user attempts to access another user's tasks?
+- How does the system handle expired JWT tokens?
+- What occurs when a user attempts to access a non-existent task?
+- How does the system behave when the database is temporarily unavailable?
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-001**: System MUST accept JWT tokens issued by Better Auth for authentication
+- **FR-002**: System MUST verify JWT tokens using a shared secret before processing requests
+- **FR-003**: System MUST extract user_id from JWT token and ensure it matches the URL parameter
+- **FR-004**: Users MUST be able to create new tasks with a title, optional description, and completion status
+- **FR-005**: Users MUST be able to retrieve all tasks associated with their user_id
+- **FR-006**: Users MUST be able to retrieve a specific task by its ID
+- **FR-007**: Users MUST be able to update task details including title, description, and completion status
+- **FR-008**: Users MUST be able to delete their own tasks
+- **FR-009**: System MUST reject unauthorized requests with appropriate HTTP status codes
+- **FR-010**: System MUST ensure user data isolation - users cannot access other users' tasks
+- **FR-011**: System MUST store task data persistently in Neon Serverless PostgreSQL database
+- **FR-012**: System MUST generate UUIDs for each task as primary keys
+- **FR-013**: System MUST record timestamps for task creation and last update
+
+### Key Entities *(include if feature involves data)*
+
+- **Task**: Represents a user's to-do item with properties: id (UUID), title (required), description (optional), completed (boolean), user_id (from JWT), created_at, updated_at
+- **User**: Identified by user_id extracted from JWT token, owns zero or more tasks
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Authenticated users can successfully create new tasks with 99.9% success rate
+- **SC-002**: Users can retrieve their task lists within 500ms response time under normal load conditions
+- **SC-003**: System maintains 99.9% uptime during peak usage hours
+- **SC-004**: 100% of unauthorized access attempts are properly rejected with appropriate security responses
+- **SC-005**: Data isolation is maintained with 100% accuracy - no user can access another user's tasks
+- **SC-006**: System supports at least 1000 concurrent users without performance degradation
